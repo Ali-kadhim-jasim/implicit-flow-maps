@@ -14,7 +14,7 @@ in closed form (ridge regression), and solves it implicitly at prediction time. 
 | --- | --- | --- |
 | Public test files | 82.53 | 73.19 |
 | Hidden Lorenz test (Kaggle, one submission) | — | 66.49 |
-| Independent replicas (mean of 3) | 71.81 | 80.97 |
+| Training-derived replicas (mean of 3) | 71.81 | 80.97 |
 | Best published method (Wyder et al. 2025) | 18.88 | 64.54 |
 
 All numbers are in `results/`.
