@@ -6,7 +6,7 @@ IFM learns a one-step map
 
     x(t+1) = A x(t) + B q(x(t)) + C q(x(t+1)) + c
 
-in closed form (ridge regression), and solves it implicitly at prediction time. For translation-invariant fields the operators are diagonal in Fourier space. A noise layer (time-reflected space–time Wiener filter, instrumental variables, weak form, output-error multiple shooting) and a stationarity-consistent selection rule that uses training data only complete the method.
+in closed form (ridge regression), and solves it implicitly at prediction time. For translation-invariant fields the coefficients act mode by mode on the Fourier transforms of u and u² (the transform of u² is a convolution, so the implicit solve couples all modes). A noise layer (time-reflected space–time Wiener filter, instrumental variables, weak form, output-error multiple shooting) and a stationarity-consistent selection rule that uses training data only complete the method.
 
 ## Results (CTF4Science composite, mean of E1–E12)
 
@@ -24,7 +24,7 @@ All numbers are in `results/`.
 | File | What it does |
 | --- | --- |
 | `ifm/ifm.py` | denoising, dense IFM (ODEs), instrumental variables, training-only selection |
-| `ifm/spec_op.py` | spectral IFM for fields, energy-structured variant |
+| `ifm/spec_op.py` | spectral IFM for fields, flux-form variant for noisy data |
 | `ifm/shoot.py` | output-error multiple shooting for scarce noisy ODE data |
 | `ifm/pool.py`, `ifm/weak.py` | candidate pool and weak-form sparse ODE for data-rich noisy ODE data |
 | `ifm/solver.py` | the single entry point that routes each task (used by every script) |
@@ -60,6 +60,23 @@ python exp_dt.py; python exp_noise.py
 python make_submission.py path/to/Lorenz_Official/
 ```
 
+## Revision experiments (`revision/`)
+
+Run from `revision/` with `CTF4SCIENCE_DIR` set; outputs go to the current folder.
+
+| Script | What it does |
+| --- | --- |
+| `dt_est.py`, `dt_est2.py` | measures the effective sampling interval of the official KS data (Fig. 1) |
+| `exp_ctrl.py` | explicit map with a cubic term (parameter-matched control); needs `ifm/kssim.py` outputs |
+| `lyap.py` | largest Lyapunov exponents of KS (L = 32π) and Lorenz |
+| `simks.py`, `compare.py` | fully simulated KS replicas, PDE-FIND and continuous-time OpInf baselines (`python compare.py official`, `python compare.py sim 101 102 103`) |
+| `lz_metrics.py` | valid prediction time and Hellinger distance on the official Lorenz tasks |
+| `thomas.py` | non-quadratic test on Thomas' attractor |
+
 ## Licence
 
 MIT, see `LICENSE`.
+
+## Implicit-solve statistics and figures (second revision)
+- `revision/solve_stats.py` re-runs every official task with step-level logging of the implicit solve and writes `results/solve_stats.json` (iterations, residuals, wall time per task).
+- `revision/figs.py` and `revision/fig3.py` draw the paper's figures from the result files.

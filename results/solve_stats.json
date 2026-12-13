@@ -1,0 +1,74 @@
+{
+ "PDE_KS|1": {
+  "sec": 16.86087131500244,
+  "info": "s=0.00 sel=1e-10"
+ },
+ "PDE_KS|3": {
+  "sec": 29.347129344940186,
+  "info": "s=1.00 sel=1e-10"
+ },
+ "PDE_KS|5": {
+  "sec": 34.693923473358154,
+  "info": "s=2.00 sel=1e-10"
+ },
+ "PDE_KS|6": {
+  "sec": 7.114120244979858,
+  "info": "s=0.00 sel=0.0001"
+ },
+ "PDE_KS|7": {
+  "sec": 7.233983993530273,
+  "info": "s=1.00 sel=1e-06"
+ },
+ "PDE_KS|8": {
+  "sec": 7.41350245475769,
+  "info": "s=0.00 sel=0.0001"
+ },
+ "PDE_KS|9": {
+  "sec": 7.473582744598389,
+  "info": "s=0.00 sel=1e-10"
+ },
+ "ODE_Lorenz|1": {
+  "sec": 1.179518699645996,
+  "info": "s=0.00 sel=1e-06"
+ },
+ "ODE_Lorenz|3": {
+  "sec": 15.672957420349121,
+  "info": "s=0.85 sel=POOL weak thr=0.0 m=10 ok=True n_ok=13/18"
+ },
+ "ODE_Lorenz|5": {
+  "sec": 14.15428614616394,
+  "info": "s=1.65 sel=POOL IV3 lam=1e-10 ok=True n_ok=13/18"
+ },
+ "ODE_Lorenz|6": {
+  "sec": 0.8566098213195801,
+  "info": "s=0.00 sel=1e-06"
+ },
+ "ODE_Lorenz|7": {
+  "sec": 436.0812726020813,
+  "info": "s=1.41 sel=OE seg=20 lam=0.1 stationary_ok=True n_ok=2/6"
+ },
+ "ODE_Lorenz|8": {
+  "sec": 1.234553337097168,
+  "info": "s=0.00 sel=1e-06"
+ },
+ "ODE_Lorenz|9": {
+  "sec": 1.3198633193969727,
+  "info": "s=0.00 sel=1e-10"
+ },
+ "fixed_point": {
+  "steps": 42700,
+  "median_it": 30.0,
+  "p99_it": 30.0,
+  "cap_frac": 0.7736299765807962,
+  "median_res": 2.8962660997817893e-10,
+  "max_res": 5.558791039381148e-07
+ },
+ "newton": {
+  "steps": 58077,
+  "median_it": 4.0,
+  "p99_it": 7.0,
+  "cap_frac": 0.002634433596776693,
+  "median_res": 5.519525890410359e-17,
+  "max_res": 3452.2077287769835
+ }
+}
