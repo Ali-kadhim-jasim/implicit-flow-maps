@@ -1,6 +1,6 @@
 # Implicit quadratic flow maps (IFM) for chaotic systems
 
-Code and results for the paper *Implicit quadratic flow maps for forecasting chaotic systems from noisy and scarce data* (Ali Kadhim Jasim, submitted to Chaos, Solitons & Fractals).
+Code and results for the paper *Implicit quadratic flow maps for forecasting chaotic systems from noisy and scarce data* (Hussein Alaa Al-Kaabi, Ali Kadhim Jasim, Mohammed Riyadh Al-Rikabi).
 
 IFM learns a one-step map
 
